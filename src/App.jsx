@@ -141,20 +141,97 @@ function App() {
 }
 
 function Public({profile,data,loading,go}) {
+  const [filter,setFilter] = useState('All')
   const gallery = data.gallery_items || []
-  return <div className="site">
-    <header className="topbar"><a className="wordmark" href="/" onClick={e=>{e.preventDefault();go('/')}}>ARYA BIMASTIAR<span>PORTFOLIO</span></a><nav><a href="#about">About</a><a href="#experience">Experience</a><a href="#works">Works</a><a href="#contact">Contact</a></nav><a className="admin-link" href="/admin" onClick={e=>{e.preventDefault();go('/admin')}}>Admin ↗</a></header>
+  const categories = ['All', ...new Set(gallery.map(item => item.category).filter(Boolean))]
+  const skillGroups = [
+    {title:'Pastry & Bakery Craft',desc:'Hands-on preparation of traditional pastry components and desserts with attention to detail.',match:/pastry|french|laminated|tart|cake|mousse|garnish/i},
+    {title:'Food Preparation & Kitchen Operations',desc:'Structured daily mise en place and service preparation across multiple hotel operations.',match:/preparation|mise|buffet|à la carte|banquet|plating/i},
+    {title:'Food Safety & Hygiene',desc:'Consistent attention to food safety practices from receiving and handling through finished dessert presentation.',match:/food safety|haccp|storage|label/i},
+    {title:'Teamwork & Culinary Breadth',desc:'A collaborative approach to kitchen work, service coordination, and continuous improvement.',match:/teamwork|attention|detail/i}
+  ]
+  return <div className="site editorial-site" id="top">
+    <header className="editorial-nav">
+      <a className="editorial-brand" href="/" onClick={e=>{e.preventDefault();go('/')}}>Arya Bimastiar</a>
+      <nav>
+        <a href="#about">About</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#gallery">Gallery</a><a href="#achievements">Achievements</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </nav>
+    </header>
     <main>
-      <section className="hero">
-        <div className="hero-copy"><span className="eyebrow">CULINARY / PASTRY</span><h1>Crafting moments,<br/><em>one pastry at a time.</em></h1><p className="hero-sub">{profile.tagline || 'A pastry portfolio by Arya Bimastiar.'}</p><div className="hero-actions"><a className="button dark" href="#works">Explore my works <span>↗</span></a><a className="text-link" href="#contact">Get in touch</a></div><div className="hero-meta"><span>01 — PORTFOLIO</span><span>{profile.location || 'BASED IN INDONESIA'}</span></div></div>
-        <div className="hero-image">{profile.portrait_url ? <img src={profile.portrait_url} alt={profile.full_name}/> : <div className="image-placeholder"><span>PASTRY<br/>PORTFOLIO</span><small>IMAGE COMING SOON</small></div>}<span className="image-index">FIG. 01 / {profile.role_title || 'PASTRY'}</span></div>
+      <section className="editorial-hero">
+        <div className="editorial-hero-copy">
+          <span className="eyebrow">COMMIS PASTRY · ABU DHABI, UAE</span>
+          <h1>{profile.full_name || 'Arya Bimastiar'}</h1>
+          <p className="editorial-role">Currently <strong>{profile.role_title || 'Commis Pastry'}</strong> at <strong>Sheraton Abu Dhabi Hotel &amp; Resort</strong></p>
+          <p className="editorial-lead">{profile.tagline}</p>
+          <div className="editorial-actions"><a className="button dark" href="#contact">Get in Touch <span>↗</span></a><a className="editorial-text-link" href="#gallery">Explore Pastry Gallery</a></div>
+          <div className="editorial-note">French dessert enthusiast · Detail, craft &amp; kitchen precision</div>
+        </div>
+        <div className="editorial-hero-art" aria-label="Pastry portfolio illustration">
+          <div className="art-topline">A STUDY IN PASTRY &amp; PRECISION</div>
+          <div className="pastry-art">
+            <div className="art-croissant"><i></i><b></b></div>
+            <div className="art-tart"><i></i><b></b></div>
+            <div className="art-choux"><i></i></div>
+          </div>
+          <div className="art-caption"><span>Precision in layers. Beauty in detail.</span><small>FIG. 01 — PASTRY STUDY</small></div>
+        </div>
       </section>
-      <section className="intro section-pad" id="about"><div className="section-kicker">01 / ABOUT</div><div><h2>Good pastry is a balance of <em>precision and feeling.</em></h2><p>{profile.biography || 'This space is ready for Arya’s story, approach to pastry, and professional journey.'}</p><div className="profile-facts"><span>{profile.full_name}</span><span>{profile.role_title}</span><span>{profile.location || 'Location not set'}</span></div></div></section>
-      <section className="works section-pad" id="works"><div className="section-heading"><div><div className="section-kicker">02 / SELECTED WORKS</div><h2>Made with <em>intention.</em></h2></div><span className="muted-count">{String(gallery.length).padStart(2,'0')} WORKS</span></div>{loading ? <p>Loading portfolio…</p> : gallery.length ? <div className="gallery-grid">{gallery.map((item,i)=><article className="work-card" key={item.id}><div className="work-image"><img src={item.image_url} alt={item.title}/><span>0{i+1}</span></div><div className="work-caption"><div><h3>{item.title}</h3><p>{item.description}</p></div><small>{item.category}</small></div></article>)}</div> : <div className="empty-gallery">Selected pastry works will appear here.<span>— GALLERY</span></div>}</section>
-      <section className="timeline section-pad" id="experience"><div className="section-heading"><div><div className="section-kicker">03 / THE JOURNEY</div><h2>Experience & <em>learning.</em></h2></div></div><div className="timeline-columns"><div><h3>Experience</h3>{(data.experiences||[]).length ? data.experiences.map(x=><div className="timeline-item" key={x.id}><span>{dateRange(x.start_date,x.end_date,x.is_current)}</span><h4>{x.position}</h4><p>{x.company}{x.location ? ' · '+x.location : ''}</p><small>{x.description}</small></div>) : <p className="muted">Professional experience will be added soon.</p>}</div><div><h3>Education</h3>{(data.education||[]).length ? data.education.map(x=><div className="timeline-item" key={x.id}><span>{dateRange(x.start_date,x.end_date,false)}</span><h4>{x.qualification || x.institution}</h4><p>{x.institution}</p><small>{x.field_of_study}</small></div>) : <p className="muted">Education details will be added soon.</p>}<h3 className="subheading">Certifications</h3>{(data.certifications||[]).map(x=><div className="timeline-item compact" key={x.id}><h4>{x.title}</h4><p>{x.issuer}</p></div>)}</div></div></section>
-      <section className="skills section-pad"><div className="section-kicker">04 / EXPERTISE</div><div className="skills-content"><h2>Tools of the <em>craft.</em></h2><div className="skill-list">{(data.skills||[]).length ? data.skills.map(x=><span key={x.id}>{x.name}<small>{x.category}</small></span>) : <p className="muted">Keahlian akan ditampilkan di sini.</p>}</div></div></section>
-      <section className="contact section-pad" id="contact"><div className="section-kicker">05 / CONTACT</div><div><h2>Let’s create something <em>meaningful.</em></h2><p>For opportunities, collaborations, or just to say hello.</p><div className="contact-links">{profile.email && <a href={'mailto:'+profile.email}>{profile.email} ↗</a>}{profile.phone && <a href={'tel:'+profile.phone}>{profile.phone} ↗</a>}{profile.linkedin_url && <a href={profile.linkedin_url} target="_blank" rel="noreferrer">LinkedIn ↗</a>}{profile.instagram_url && <a href={profile.instagram_url} target="_blank" rel="noreferrer">Instagram ↗</a>}</div></div></section>
-    </main><footer><span>© {new Date().getFullYear()} ARYA BIMASTIAR</span><span>MADE WITH CARE · INDONESIA</span><a href="#top" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}}>BACK TO TOP ↑</a></footer>
+
+      <section className="editorial-section editorial-about" id="about">
+        <div className="editorial-side"><span>01 / ABOUT ME</span><h2>From the kitchen,<br/><em>with intention.</em></h2></div>
+        <div className="editorial-main-copy">
+          <p>{profile.biography}</p>
+          <div className="editorial-facts"><span><small>NAME</small>{profile.full_name}</span><span><small>CURRENT ROLE</small>{profile.role_title}</span><span><small>BASED IN</small>{profile.location}</span></div>
+        </div>
+      </section>
+
+      <section className="editorial-section" id="experience">
+        <div className="editorial-side"><span>02 / EXPERIENCE</span><h2>Kitchen &amp;<br/><em>Hospitality Experience</em></h2></div>
+        <div className="editorial-stack">
+          {(data.experiences||[]).length ? data.experiences.map((item,i)=><article className="editorial-card experience-card" key={item.id}>
+            <div className="experience-heading"><div><h3>{item.position}</h3><p>{item.company}{item.location ? ' · '+item.location : ''}</p></div><span className="date-pill">{dateRange(item.start_date,item.end_date,item.is_current)}</span></div>
+            <div className="experience-body"><div><h4>RESPONSIBILITIES</h4><p>{item.description}</p></div><div className="skills-delivered"><h4>SKILLS DELIVERED</h4><div>{(data.skills||[]).slice(0,6).map(skill=><span key={skill.id}>{skill.name}</span>)}</div></div></div>
+          </article>) : <div className="editorial-card"><p>Professional experience will be added here.</p></div>}
+        </div>
+      </section>
+
+      <section className="editorial-section" id="expertise">
+        <div className="editorial-side"><span>03 / EXPERTISE</span><h2>Pastry Craft &amp;<br/><em>Kitchen Capabilities</em></h2></div>
+        <div className="editorial-main-copy">
+          <p className="editorial-section-intro">Organized around competencies developed through hands-on kitchen and hotel service experience.</p>
+          <div className="expertise-grid">{skillGroups.map(group=>{
+            const matches=(data.skills||[]).filter(skill=>group.match.test(skill.name+' '+(skill.category||'')))
+            return <article className="editorial-card expertise-card" key={group.title}><h3>{group.title}</h3><p>{group.desc}</p><ul>{(matches.length?matches:(data.skills||[]).slice(0,3)).slice(0,5).map(skill=><li key={skill.id}>{skill.name}</li>)}</ul></article>
+          })}</div>
+        </div>
+      </section>
+
+      <section className="editorial-section gallery-section" id="gallery">
+        <div className="editorial-side"><span>04 / PASTRY GALLERY</span><h2>Craft &amp; Production<br/><em>Showcase</em></h2></div>
+        <div className="editorial-main-copy">
+          <p className="editorial-section-intro">Editorial visuals and selected pastry work will live here as the portfolio grows.</p>
+          <div className="gallery-filters">{categories.map(category=><button key={category} className={filter===category?'active':''} onClick={()=>setFilter(category)}>{category}</button>)}</div>
+          {loading ? <p className="editorial-muted">Loading gallery…</p> : gallery.filter(item=>filter==='All'||item.category===filter).length ? <div className="editorial-gallery-grid">{gallery.filter(item=>filter==='All'||item.category===filter).map((item,i)=><article className="editorial-card gallery-card" key={item.id}><img src={item.image_url} alt={item.title}/><div><small>{item.category||'PASTRY WORK'}</small><h3>{item.title}</h3><p>{item.description}</p></div></article>)}</div> : <div className="gallery-coming"><div className="gallery-symbol">✳</div><h3>Pastry work, in the making.</h3><p>Selected creations will appear here once photographs are added.</p><span>GALLERY / {String(gallery.length).padStart(2,'0')} WORKS</span></div>}
+        </div>
+      </section>
+
+      <section className="editorial-section" id="achievements">
+        <div className="editorial-side"><span>05 / ACHIEVEMENTS</span><h2>Standards,<br/><em>Milestones &amp; Credentials</em></h2></div>
+        <div className="editorial-stack">{(data.certifications||[]).length ? data.certifications.map(item=><article className="editorial-card achievement-card" key={item.id}><div><small>{item.issuer || 'PROFESSIONAL DEVELOPMENT'}</small><h3>{item.title}</h3><p>{item.description}</p></div>{item.issued_at && <span className="date-pill">{dateRange(item.issued_at,null,false)}</span>}</article>) : <div className="editorial-card"><h3>Professional development</h3><p>Training and achievements will be listed here.</p></div>}</div>
+      </section>
+
+      <section className="editorial-section" id="education">
+        <div className="editorial-side"><span>06 / EDUCATION</span><h2>Education &amp;<br/><em>Training</em></h2></div>
+        <div className="editorial-stack">{(data.education||[]).length ? data.education.map(item=><article className="editorial-card education-card" key={item.id}><small>{dateRange(item.start_date,item.end_date,false)}</small><h3>{item.qualification || item.institution}</h3><p>{item.institution}</p>{item.field_of_study && <span>{item.field_of_study}</span>}{item.description && <p>{item.description}</p>}</article>) : <div className="editorial-card"><h3>Education details pending verification</h3></div>}</div>
+      </section>
+
+      <section className="editorial-section contact-section" id="contact">
+        <div className="editorial-side"><span>07 / CONTACT</span><h2>Professional<br/><em>Inquiries</em></h2></div>
+        <div className="editorial-main-copy"><p>For professional opportunities, culinary collaborations, or a conversation about pastry and hospitality.</p><a className="button dark" href={'mailto:'+profile.email}>Email Arya Bimastiar ↗</a><div className="contact-details">{profile.email && <div><small>EMAIL</small><a href={'mailto:'+profile.email}>{profile.email}</a></div>}{profile.phone && <div><small>PHONE</small><a href={'tel:'+profile.phone}>{profile.phone}</a></div>}{profile.linkedin_url && <div><small>LINKEDIN</small><a href={profile.linkedin_url} target="_blank" rel="noreferrer">LinkedIn profile ↗</a></div>}</div></div>
+      </section>
+    </main>
+    <footer className="editorial-footer"><span>Arya Bimastiar · Commis Pastry</span><span>© {new Date().getFullYear()} · ALL RIGHTS RESERVED</span><a href="#top">BACK TO TOP ↑</a></footer>
   </div>
 }
 

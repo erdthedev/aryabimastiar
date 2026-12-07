@@ -179,7 +179,7 @@ function Public({profile,data,loading,go}) {
       </section>
 
       <section className="editorial-section editorial-about" id="about">
-        <div className="editorial-side"><span>01 / ABOUT ME</span><h2>From the kitchen,<br/><em>with intention.</em></h2></div>
+        <div className="editorial-side"><span>01 / ABOUT ME</span><h2>From Makassar to<br/><em>Abu Dhabi.</em></h2></div>
         <div className="editorial-main-copy">
           <p>{profile.biography}</p>
           <div className="editorial-facts"><span><small>NAME</small>{profile.full_name}</span><span><small>CURRENT ROLE</small>{profile.role_title}</span><span><small>BASED IN</small>{profile.location}</span></div>

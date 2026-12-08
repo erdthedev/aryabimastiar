@@ -137,105 +137,248 @@ function App() {
     return <Admin profile={profile} setProfile={setProfile} data={data} active={active} setActive={setActive} editing={editing} setEditing={setEditing} form={form} setForm={setForm} notice={notice} setNotice={setNotice} busy={busy} setBusy={setBusy} loadAdmin={loadAdmin} saveItem={saveItem} deleteItem={deleteItem} startNew={startNew} startEdit={startEdit} saveProfile={saveProfile} uploadImage={uploadImage} signOut={signOut}/>
   }
 
-  return <Public profile={profile} data={data} loading={loading} go={go}/>
+  return <Public profile={profile} data={data} go={go}/>
 }
 
-function Public({profile,data,loading,go}) {
+const navItems = [['about','About'],['experience','Experience'],['expertise','Expertise'],['gallery','Gallery'],['achievements','Achievements'],['education','Education'],['contact','Contact']]
+
+const experiences = [
+  { title:'Commis pastry', company:'Sheraton Abu Dhabi Hotel & Resort · Abu Dhabi, United Arab Emirates', period:'June 2025 – Present',
+    responsibilities:['Assist the Pastry Chef in daily production for buffet, à la carte, and banquet desserts.','Prepare laminated doughs, tart bases, mousses, and decorative garnishes with consistent quality.','Support mise en place for breakfast and lunch service.','Maintain high standards of hygiene and food safety according to HACCP.','Ensure proper storage and labeling of ingredients and finished products.'],
+    contributions:['Worked efficiently under pressure in a fast-paced, high-volume hotel kitchen across varied service formats.','Collaborated with the pastry team to develop new plated dessert ideas while keeping station prep organized and food-safe.'],
+    skills:['Laminated Doughs','Tart Bases','Mousses','Decorative Garnishes','Plated Desserts','HACCP Compliance','Storage & Labeling','High-Volume Pace'] },
+  { title:'Commis III', company:'Swiss-Belhotel International · Makassar, South Sulawesi, Indonesia', period:'September 2023 – March 2024',
+    responsibilities:['Assisted in daily pastry and bakery production for hotel buffet service and events.'],
+    contributions:['Supported daily buffet and event pastry output while building foundational kitchen habits and reliability.'],
+    skills:['Basic Pastry Techniques','Buffet & Event Prep','Decoration','Kitchen Organization'] }
+]
+
+const expertise = [
+  { title:'Pastry & Bakery Craft', desc:'Hands-on preparation of foundational pastry components and desserts with attention to texture, finish, and consistency.', items:['Laminated doughs','Tart bases','Mousses','Decorative garnishes & basic decoration','Plated desserts & French dessert enthusiasm'] },
+  { title:'Food Preparation & Kitchen Operations', desc:'Structured daily station preparation and service execution across multi-outlet hotel operations.', items:['Mise en place for breakfast and lunch','Production for buffet, à la carte, banquet, and events','Working efficiently under pressure in fast-paced, high-volume kitchens','Proper storage and labeling of ingredients and finished products','Kitchen organization'] },
+  { title:'Food Safety & Hygiene', desc:'Consistent adherence to food safety protocols from raw ingredient handling through finished dessert presentation.', items:['High standards of hygiene and food safety according to HACCP','Proper ingredient and finished-product storage & labeling'] },
+  { title:'Teamwork & Culinary Breadth', desc:'Collaborative kitchen attitude alongside broader culinary exposure listed on Arya’s profile.', items:['Assisting the Pastry Chef and collaborating on new plated dessert ideas','Culinary Arts','Exposure to Asian Cuisine and American Cuisine'] }
+]
+
+const galleryFilters = ['All','Laminated & Tart','Mousses & Plated','Banquet & Buffet']
+const galleryDefaults = [
+  { id:'g1', cat:'Laminated & Tart', frame:'Laminated Layers & Fold', art:'laminated', title:'Laminated Dough Production', desc:'Prepared laminated doughs with consistent quality for daily pastry and bakery output.' },
+  { id:'g2', cat:'Laminated & Tart', frame:'Crisp Tart Shells & Filling', art:'tart', title:'Tart Bases & Pastry Shells', desc:'Structured tart bases prepared for hotel dessert service with uniform bake and finish.' },
+  { id:'g3', cat:'Mousses & Plated', frame:'Mousses & Decorative Garnishes', art:'mousse', title:'Mousses & Decorative Garnishes', desc:'Smooth mousses paired with clean decorative garnishes and refined finishing details.' },
+  { id:'g4', cat:'Mousses & Plated', frame:'Plated Dessert & French Inspiration', art:'plated', title:'Plated Dessert Concepts', desc:'Team collaboration to develop new plated dessert ideas aligned with French dessert enthusiasm.' },
+  { id:'g5', cat:'Banquet & Buffet', frame:'Buffet & Breakfast/Lunch Prep', art:'buffet', title:'Buffet & Daily Mise En Place', desc:'Daily mise en place for breakfast and lunch alongside buffet pastry and bakery execution.' },
+  { id:'g6', cat:'Banquet & Buffet', frame:'Banquet & Event Consistency', art:'banquet', title:'Banquet & À La Carte Service', desc:'Consistent dessert execution across banquets, events, and à la carte service under pressure.' }
+]
+
+const INK = '#3b2622', TAN = '#b9783f', BROWN = '#a8693f', CREAM = '#f7f2e9'
+
+function Tart({x=0,y=0,s=1}) {
+  return <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M0 14 L56 14 L50 52 Q48 58 42 58 L14 58 Q8 58 6 52 Z" fill={BROWN} stroke={INK} strokeWidth="1.4" strokeLinejoin="round"/>
+    <ellipse cx="28" cy="13" rx="30" ry="8" fill={CREAM} stroke={INK} strokeWidth="1.4"/>
+    <circle cx="17" cy="11" r="4.2" fill={INK}/><circle cx="29" cy="9" r="4.2" fill="#c9915a" stroke={INK} strokeWidth="1"/><circle cx="40" cy="11" r="4.2" fill="#6d3f2b"/>
+  </g>
+}
+function Dome({x=0,y=0,s=1}) {
+  return <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M0 52 A34 34 0 0 1 68 52 Z" fill={INK}/>
+    <path d="M26 20 L38 -4 L48 20 Z" fill={INK}/>
+  </g>
+}
+function Croissant({x=0,y=0,s=1}) {
+  return <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M0 58 C4 22 40 -4 84 6 C92 8 90 18 80 26 C62 44 34 56 0 58 Z" fill="#bd7e44" stroke={INK} strokeWidth="1.4" strokeLinejoin="round"/>
+    <path d="M24 52 C26 34 40 18 58 10 M42 54 C44 38 56 26 70 18 M10 54 C12 40 22 26 36 16" fill="none" stroke="#7a4527" strokeWidth="1.3" strokeLinecap="round"/>
+  </g>
+}
+
+function HeroArt() {
+  return <svg className="pf-hero-svg" viewBox="0 0 240 110" role="img" aria-label="Illustration of a tart, mousse dome and croissant on a plate">
+    <ellipse cx="120" cy="86" rx="108" ry="13" fill="#fbf8f2" stroke="#d6cbbb" strokeWidth="1.4"/>
+    <ellipse cx="120" cy="84" rx="100" ry="9" fill="#f3ede2"/>
+    <Tart x={28} y={26} s={0.62}/>
+    <Dome x={76} y={30} s={0.8}/>
+    <Croissant x={134} y={22} s={0.82}/>
+    <circle cx="82" cy="88" r="1.2" fill={INK}/><circle cx="126" cy="92" r="1.2" fill={INK}/><circle cx="164" cy="88" r="1.2" fill={INK}/>
+  </svg>
+}
+
+function GalleryArt({kind}) {
+  const common = {viewBox:'0 0 160 90', className:'pf-frame-svg', 'aria-hidden':true}
+  if (kind === 'laminated') return <svg {...common}>
+    <path d="M44 52 C44 26 60 14 80 14 C100 14 116 26 116 52 Z" fill="#d9a066" stroke={INK} strokeWidth="1.2"/>
+    <path d="M30 70 L44 52 L116 52 L130 70 Z" fill="#c78d52" stroke={INK} strokeWidth="1.2"/>
+    <path d="M36 62 L124 62 M33 66 L127 66" stroke={INK} strokeWidth="1"/>
+    <path d="M44 52 L116 52" stroke={INK} strokeWidth="1.2"/>
+  </svg>
+  if (kind === 'tart') return <svg {...common}>
+    <path d="M44 38 L116 38 L106 74 Q104 80 98 80 L62 80 Q56 80 54 74 Z" fill={BROWN} stroke={INK} strokeWidth="1.2"/>
+    <ellipse cx="80" cy="38" rx="37" ry="10" fill={CREAM} stroke={INK} strokeWidth="1.2"/>
+    <circle cx="66" cy="38" r="4.6" fill={INK}/><circle cx="80" cy="35" r="4.6" fill="#c07a4a" stroke={INK} strokeWidth="1"/><circle cx="94" cy="38" r="4.6" fill="#6d3f2b"/>
+  </svg>
+  if (kind === 'mousse') return <svg {...common}>
+    <ellipse cx="80" cy="68" rx="36" ry="6" fill="#efe8dc"/>
+    <path d="M58 68 A22 22 0 0 1 102 68 Z" fill={INK}/>
+    <path d="M74 38 L81 18 L87 38 Z" fill={INK}/>
+  </svg>
+  if (kind === 'plated') return <svg {...common}>
+    <circle cx="80" cy="46" r="30" fill="#f3ede2" stroke="#d6cbbb" strokeWidth="1.2"/>
+    <rect x="62" y="40" width="36" height="12" fill={INK}/>
+    <path d="M62 58 Q80 64 98 58" fill="none" stroke={INK} strokeWidth="1.2"/>
+  </svg>
+  if (kind === 'buffet') return <svg {...common}>
+    {[[40,'#c9915a'],[72,INK],[104,'#7a4a30']].map(([x,c],i)=><g key={i}>
+      <rect x={x} y="44" width="28" height="26" fill="#f3ede2" stroke="#8d7c6b" strokeWidth="1.1"/>
+      <circle cx={x+8} cy="38" r="4.6" fill={c} stroke={INK} strokeWidth=".6"/>
+    </g>)}
+  </svg>
+  return <svg {...common}>
+    <rect x="34" y="28" width="92" height="38" fill="#f6f1e8" stroke="#8d7c6b" strokeWidth="1.1"/>
+    <path d="M34 40 L126 40 M34 52 L126 52" stroke="#d9cfbf" strokeWidth="1"/>
+  </svg>
+}
+
+function CopyButton({value}) {
+  const [done,setDone] = useState(false)
+  async function copy() {
+    try { await navigator.clipboard.writeText(value) } catch { /* clipboard unavailable */ }
+    setDone(true); setTimeout(()=>setDone(false),1600)
+  }
+  return <button type="button" className="pf-copybtn" onClick={copy}>{done ? 'Copied' : 'Copy'}</button>
+}
+
+function Public({profile,data,go}) {
   const [filter,setFilter] = useState('All')
-  const gallery = data.gallery_items || []
-  const categories = ['All', ...new Set(gallery.map(item => item.category).filter(Boolean))]
-  const skillGroups = [
-    {title:'Pastry & Bakery Craft',desc:'Hands-on preparation of traditional pastry components and desserts with attention to detail.',match:/pastry|french|laminated|tart|cake|mousse|garnish/i},
-    {title:'Food Preparation & Kitchen Operations',desc:'Structured daily mise en place and service preparation across multiple hotel operations.',match:/preparation|mise|buffet|à la carte|banquet|plating/i},
-    {title:'Food Safety & Hygiene',desc:'Consistent attention to food safety practices from receiving and handling through finished dessert presentation.',match:/food safety|haccp|storage|label/i},
-    {title:'Teamwork & Culinary Breadth',desc:'A collaborative approach to kitchen work, service coordination, and continuous improvement.',match:/teamwork|attention|detail/i}
-  ]
-  return <div className="site editorial-site" id="top">
-    <header className="editorial-nav">
-      <a className="editorial-brand" href="/" onClick={e=>{e.preventDefault();go('/')}}>Arya Bimastiar</a>
-      <nav>
-        <a href="#about">About</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#gallery">Gallery</a><a href="#achievements">Achievements</a><a href="#education">Education</a><a href="#contact">Contact</a>
-      </nav>
-    </header>
-    <main>
-      <section className="editorial-hero">
-        <div className="editorial-hero-copy">
-          <span className="eyebrow">COMMIS PASTRY · ABU DHABI, UAE</span>
-          <h1>{profile.full_name || 'Arya Bimastiar'}</h1>
-          <p className="editorial-role">Currently <strong>{profile.role_title || 'Commis Pastry'}</strong> at <strong>Sheraton Abu Dhabi Hotel &amp; Resort</strong></p>
-          <p className="editorial-lead">{profile.tagline}</p>
-          <div className="editorial-actions"><a className="button dark" href="#contact">Get in Touch <span>↗</span></a><a className="editorial-text-link" href="#gallery">Explore Pastry Gallery</a></div>
-          <div className="editorial-note">French dessert enthusiast · Detail, craft &amp; kitchen precision</div>
+  const [openNote,setOpenNote] = useState(null)
+  const email = profile.email || 'aryanandasptra@gmail.com'
+  const linkedin = profile.linkedin_url || 'https://www.linkedin.com/in/arya-bimastiar-a1b428297'
+  const linkedinLabel = linkedin.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')
+  const dbGallery = (data.gallery_items || []).map(item => ({id:item.id,cat:item.category||'Pastry Work',title:item.title,desc:item.description,image:item.image_url}))
+  const gallery = dbGallery.length ? dbGallery : galleryDefaults
+  const filters = dbGallery.length ? ['All',...new Set(dbGallery.map(i=>i.cat))] : galleryFilters
+  const visible = gallery.filter(item => filter==='All' || item.cat===filter)
+  const channels = [['Phone',profile.phone],['Instagram',profile.instagram_url],['YouTube',''],['Twitter / X','']]
+
+  return <div className="pf" id="top">
+    <header className="pf-nav"><div className="pf-wrap pf-nav-in">
+      <a className="pf-brand" href="/" onClick={e=>{e.preventDefault();go('/')}}>Arya Bimastiar</a>
+      <nav>{navItems.map(([id,label])=><a key={id} href={'#'+id}>{label}</a>)}</nav>
+    </div></header>
+
+    <main className="pf-wrap">
+      <section className="pf-hero">
+        <div className="pf-hero-copy">
+          <span className="pf-eyebrow pf-eyebrow-line">Commis Pastry · Abu Dhabi, UAE</span>
+          <h1>Arya Bimastiar</h1>
+          <p className="pf-role">Commis Pastry at Sheraton Abu Dhabi Hotel &amp; Resort</p>
+          <p className="pf-lead">Focused on consistent execution in laminated doughs, tart bases, mousses, decorative garnishes, and plated desserts across high-volume hotel kitchens—grounded in HACCP discipline, careful mise en place, and a genuine appreciation for French desserts.</p>
+          <div className="pf-actions"><a className="pf-btn pf-btn-dark" href="#contact">Get in Touch</a><a className="pf-btn pf-btn-light" href="#gallery">Explore Pastry Gallery</a></div>
+          <p className="pf-note">French Dessert enthusiast · Buffet, À La Carte &amp; Banquet Pastry Production</p>
         </div>
-        <div className="editorial-hero-art" aria-label="Pastry portfolio illustration">
-          <div className="art-topline">A STUDY IN PASTRY &amp; PRECISION</div>
-          <div className="pastry-art">
-            <div className="art-croissant"><i></i><b></b></div>
-            <div className="art-tart"><i></i><b></b></div>
-            <div className="art-choux"><i></i></div>
+        <figure className="pf-hero-card">
+          <div className="pf-hero-panel">
+            <div className="pf-hero-inner">
+              <span className="pf-tiny">Pastry &amp; Bakery Atelier Study</span>
+              <HeroArt/>
+              <div className="pf-hero-text"><em>Precision in Layer, Texture &amp; Finish</em><small>Laminated Doughs · Tart Bases · Mousses · Garnishes</small></div>
+            </div>
+            <span className="pf-tiny pf-hero-foot">Editorial illustration — replaceable with real pastry photography</span>
           </div>
-          <div className="art-caption"><span>Precision in layers. Beauty in detail.</span><small>FIG. 01 — PASTRY STUDY</small></div>
+          <figcaption><span>Craft Focus: French Desserts &amp; Hotel Pastry</span><em>Abu Dhabi</em></figcaption>
+        </figure>
+      </section>
+
+      <section className="pf-section pf-split" id="about">
+        <div className="pf-side"><span className="pf-eyebrow">01 / About Me</span><h2>From Makassar to Abu Dhabi</h2></div>
+        <div className="pf-copy">
+          <p>My journey in pastry began in Makassar, South Sulawesi, Indonesia, where I worked as a Commis III with Swiss-Belhotel International from September 2023 to March 2024. Supporting daily pastry and bakery production for buffets and events gave me an early foundation in kitchen rhythm, basic pastry techniques, decoration, and station organization.</p>
+          <p>Since June 2025, I have continued my career as a Commis Pastry at <strong>Sheraton Abu Dhabi Hotel &amp; Resort</strong> in Abu Dhabi, United Arab Emirates. Working in an international hotel environment has strengthened my focus on steady execution across breakfast, lunch, buffet, à la carte, and banquet dessert production.</p>
+          <p>I am a <strong>French Dessert enthusiast</strong> who values quiet precision: preparing laminated doughs, tart bases, mousses, and decorative garnishes consistently, maintaining proper ingredient storage and labeling, and upholding strict <strong>HACCP</strong> hygiene and food safety standards even during high-volume service.</p>
         </div>
       </section>
 
-      <section className="editorial-section editorial-about" id="about">
-        <div className="editorial-side"><span>01 / ABOUT ME</span><h2>From Makassar to<br/><em>Abu Dhabi.</em></h2></div>
-        <div className="editorial-main-copy">
-          <p>{profile.biography}</p>
-          <div className="editorial-facts"><span><small>NAME</small>{profile.full_name}</span><span><small>CURRENT ROLE</small>{profile.role_title}</span><span><small>BASED IN</small>{profile.location}</span></div>
+      <section className="pf-section" id="experience">
+        <span className="pf-eyebrow">02 / Experience</span>
+        <h2 className="pf-h2">Kitchen &amp; Hospitality Experience</h2>
+        <div className="pf-stack pf-stack-lg">{experiences.map(job=><article className="pf-card pf-job" key={job.title}>
+          <div className="pf-job-head"><div><h3>{job.title}</h3><p>{job.company}</p></div><span className="pf-pill">{job.period}</span></div>
+          <div className="pf-job-body">
+            <div>
+              <h4>Responsibilities</h4><ul>{job.responsibilities.map(t=><li key={t}>{t}</li>)}</ul>
+              <h4>Key Contributions</h4><ul>{job.contributions.map(t=><li key={t}>{t}</li>)}</ul>
+            </div>
+            <aside className="pf-skills"><h4>Skills Developed</h4><div>{job.skills.map(s=><span key={s}>{s}</span>)}</div></aside>
+          </div>
+        </article>)}</div>
+      </section>
+
+      <section className="pf-section" id="expertise">
+        <span className="pf-eyebrow">03 / Expertise</span>
+        <h2 className="pf-h2">Pastry Craft &amp; Kitchen Capabilities</h2>
+        <p className="pf-intro">Organized around competencies documented in Arya’s LinkedIn profile and hotel kitchen experience.</p>
+        <div className="pf-grid-2">{expertise.map(group=><article className="pf-card pf-exp" key={group.title}>
+          <h3>{group.title}</h3><p>{group.desc}</p><ul>{group.items.map(t=><li key={t}>{t}</li>)}</ul>
+        </article>)}</div>
+      </section>
+
+      <section className="pf-section" id="gallery">
+        <div className="pf-gallery-head">
+          <div><span className="pf-eyebrow">04 / Pastry Gallery</span><h2 className="pf-h2">Craft &amp; Production Showcase</h2>
+            <p className="pf-intro">Editorial visual studies representing Arya’s core pastry &amp; bakery focus areas. These illustrative artwork frames can be swapped directly with Arya’s real work photographs.</p></div>
+          <div className="pf-filters">{filters.map(f=><button key={f} type="button" className={filter===f?'active':''} onClick={()=>setFilter(f)}>{f}</button>)}</div>
+        </div>
+        <p className="pf-gallery-note"><strong>Gallery Note:</strong> The artwork frames below illustrate the categories from Arya’s profile and are designed so real photographs from his work can be dropped in easily.</p>
+        <div className="pf-grid-3">{visible.map(item=><article className="pf-card pf-work" key={item.id}>
+          <div className="pf-work-media"><div className="pf-frame">
+            {item.image ? <img src={item.image} alt={item.title}/> : <><em>{item.frame}</em><GalleryArt kind={item.art}/><span className="pf-tiny">Illustrative frame · Swap with real photo</span></>}
+          </div></div>
+          <div className="pf-work-body">
+            <small>{item.cat}</small><h3>{item.title}</h3><p>{item.desc}</p>
+            {openNote===item.id && <p className="pf-swap">To replace this frame with a real photo, add the image under Gallery in the admin dashboard (<code>/admin</code>) and publish it.</p>}
+            <button type="button" className="pf-btn pf-btn-soft" onClick={()=>setOpenNote(openNote===item.id?null:item.id)}>View Notes &amp; Photo Swap Info</button>
+          </div>
+        </article>)}</div>
+      </section>
+
+      <section className="pf-section pf-split" id="achievements">
+        <div className="pf-side"><span className="pf-eyebrow">05 / Achievements</span><h2>Standards, Milestones &amp; Credentials</h2></div>
+        <div className="pf-stack">
+          <article className="pf-card pf-ach"><small>Food Safety &amp; Quality</small><h3>HACCP Hygiene &amp; Storage Discipline</h3><p>Maintains high standards of hygiene and food safety according to HACCP, including proper storage and labeling of ingredients and finished products at Sheraton Abu Dhabi Hotel &amp; Resort.</p></article>
+          <article className="pf-card pf-ach"><small>Service Execution &amp; Collaboration</small><h3>Multi-Service Pastry Production &amp; Dessert Ideation</h3><p>Supports daily buffet, à la carte, banquet, breakfast, and lunch pastry production in a fast-paced, high-volume kitchen while collaborating on new plated dessert ideas.</p></article>
+          {(data.certifications||[]).map(c=><article className="pf-card pf-ach" key={c.id}><small>{c.issuer||'Professional Development'}</small><h3>{c.title}</h3>{c.description && <p>{c.description}</p>}</article>)}
+          <article className="pf-card pf-ach pf-todo"><small>To be added</small><h3>Formal Certifications, Training Certificates &amp; Awards</h3><p>No formal culinary competition awards or standalone certificates are listed in the provided LinkedIn PDF export. Add verified HACCP certificates, culinary training credentials, or awards here once confirmed.</p></article>
         </div>
       </section>
 
-      <section className="editorial-section" id="experience">
-        <div className="editorial-side"><span>02 / EXPERIENCE</span><h2>Kitchen &amp;<br/><em>Hospitality Experience</em></h2></div>
-        <div className="editorial-stack">
-          {(data.experiences||[]).length ? data.experiences.map((item,i)=><article className="editorial-card experience-card" key={item.id}>
-            <div className="experience-heading"><div><h3>{item.position}</h3><p>{item.company}{item.location ? ' · '+item.location : ''}</p></div><span className="date-pill">{dateRange(item.start_date,item.end_date,item.is_current)}</span></div>
-            <div className="experience-body"><div><h4>RESPONSIBILITIES</h4><p>{item.description}</p></div><div className="skills-delivered"><h4>SKILLS DELIVERED</h4><div>{(data.skills||[]).slice(0,6).map(skill=><span key={skill.id}>{skill.name}</span>)}</div></div></div>
-          </article>) : <div className="editorial-card"><p>Professional experience will be added here.</p></div>}
+      <section className="pf-section pf-split" id="education">
+        <div className="pf-side"><span className="pf-eyebrow">06 / Education</span><h2>Education &amp; Training</h2></div>
+        <div className="pf-stack">
+          {(data.education||[]).length ? data.education.map(e=><article className="pf-card pf-ach" key={e.id}><small>{e.institution}</small><h3>{e.qualification||e.institution}</h3>{(e.field_of_study||e.description) && <p>{[e.field_of_study,e.description].filter(Boolean).join(' · ')}</p>}</article>)
+          : <article className="pf-card pf-ach pf-todo"><small>To be updated from profile / records</small><h3>Formal Education &amp; Culinary Training Details Pending Verification</h3><p>Degree program, school/institution name, and graduation or training dates are not included in the exported LinkedIn PDF. To avoid fabricating academic records, please update this section with Arya’s verified school, culinary academy, or hospitality training history.</p></article>}
         </div>
       </section>
 
-      <section className="editorial-section" id="expertise">
-        <div className="editorial-side"><span>03 / EXPERTISE</span><h2>Pastry Craft &amp;<br/><em>Kitchen Capabilities</em></h2></div>
-        <div className="editorial-main-copy">
-          <p className="editorial-section-intro">Organized around competencies developed through hands-on kitchen and hotel service experience.</p>
-          <div className="expertise-grid">{skillGroups.map(group=>{
-            const matches=(data.skills||[]).filter(skill=>group.match.test(skill.name+' '+(skill.category||'')))
-            return <article className="editorial-card expertise-card" key={group.title}><h3>{group.title}</h3><p>{group.desc}</p><ul>{(matches.length?matches:(data.skills||[]).slice(0,3)).slice(0,5).map(skill=><li key={skill.id}>{skill.name}</li>)}</ul></article>
-          })}</div>
+      <section className="pf-section pf-split pf-contact" id="contact">
+        <div className="pf-side"><span className="pf-eyebrow">07 / Contact</span><h2>Professional Inquiries</h2>
+          <p>Available for hospitality, hotel, resort, and culinary team connections. Reach out directly via email or LinkedIn.</p>
+          <a className="pf-btn pf-btn-dark" href={'mailto:'+email}>Email Arya Bimastiar</a></div>
+        <div className="pf-stack">
+          <div className="pf-card pf-rows">
+            <div className="pf-row"><div><small>Email</small><a href={'mailto:'+email}>{email}</a></div><CopyButton value={email}/></div>
+            <div className="pf-row"><div><small>LinkedIn</small><a href={linkedin} target="_blank" rel="noreferrer">{linkedinLabel} <span>↗</span></a></div><CopyButton value={linkedin}/></div>
+          </div>
+          <div className="pf-channels"><h4>Additional channels — to be completed (not in LinkedIn PDF export)</h4>
+            <div>{channels.map(([name,value])=><div key={name}><span>{name}</span>{value ? <a href={value} target="_blank" rel="noreferrer">{value}</a> : <em>To be added</em>}</div>)}</div></div>
         </div>
-      </section>
-
-      <section className="editorial-section gallery-section" id="gallery">
-        <div className="editorial-side"><span>04 / PASTRY GALLERY</span><h2>Craft &amp; Production<br/><em>Showcase</em></h2></div>
-        <div className="editorial-main-copy">
-          <p className="editorial-section-intro">Editorial visuals and selected pastry work will live here as the portfolio grows.</p>
-          <div className="gallery-filters">{categories.map(category=><button key={category} className={filter===category?'active':''} onClick={()=>setFilter(category)}>{category}</button>)}</div>
-          {loading ? <p className="editorial-muted">Loading gallery…</p> : gallery.filter(item=>filter==='All'||item.category===filter).length ? <div className="editorial-gallery-grid">{gallery.filter(item=>filter==='All'||item.category===filter).map((item,i)=><article className="editorial-card gallery-card" key={item.id}><img src={item.image_url} alt={item.title}/><div><small>{item.category||'PASTRY WORK'}</small><h3>{item.title}</h3><p>{item.description}</p></div></article>)}</div> : <div className="gallery-coming"><div className="gallery-symbol">✳</div><h3>Pastry work, in the making.</h3><p>Selected creations will appear here once photographs are added.</p><span>GALLERY / {String(gallery.length).padStart(2,'0')} WORKS</span></div>}
-        </div>
-      </section>
-
-      <section className="editorial-section" id="achievements">
-        <div className="editorial-side"><span>05 / ACHIEVEMENTS</span><h2>Standards,<br/><em>Milestones &amp; Credentials</em></h2></div>
-        <div className="editorial-stack">{(data.certifications||[]).length ? data.certifications.map(item=><article className="editorial-card achievement-card" key={item.id}><div><small>{item.issuer || 'PROFESSIONAL DEVELOPMENT'}</small><h3>{item.title}</h3><p>{item.description}</p></div>{item.issued_at && <span className="date-pill">{dateRange(item.issued_at,null,false)}</span>}</article>) : <div className="editorial-card"><h3>Professional development</h3><p>Training and achievements will be listed here.</p></div>}</div>
-      </section>
-
-      <section className="editorial-section" id="education">
-        <div className="editorial-side"><span>06 / EDUCATION</span><h2>Education &amp;<br/><em>Training</em></h2></div>
-        <div className="editorial-stack">{(data.education||[]).length ? data.education.map(item=><article className="editorial-card education-card" key={item.id}><small>{dateRange(item.start_date,item.end_date,false)}</small><h3>{item.qualification || item.institution}</h3><p>{item.institution}</p>{item.field_of_study && <span>{item.field_of_study}</span>}{item.description && <p>{item.description}</p>}</article>) : <div className="editorial-card"><h3>Education details pending verification</h3></div>}</div>
-      </section>
-
-      <section className="editorial-section contact-section" id="contact">
-        <div className="editorial-side"><span>07 / CONTACT</span><h2>Professional<br/><em>Inquiries</em></h2></div>
-        <div className="editorial-main-copy"><p>For professional opportunities, culinary collaborations, or a conversation about pastry and hospitality.</p><a className="button dark" href={'mailto:'+profile.email}>Email Arya Bimastiar ↗</a><div className="contact-details">{profile.email && <div><small>EMAIL</small><a href={'mailto:'+profile.email}>{profile.email}</a></div>}{profile.phone && <div><small>PHONE</small><a href={'tel:'+profile.phone}>{profile.phone}</a></div>}{profile.linkedin_url && <div><small>LINKEDIN</small><a href={profile.linkedin_url} target="_blank" rel="noreferrer">LinkedIn profile ↗</a></div>}</div></div>
       </section>
     </main>
-    <footer className="editorial-footer"><span>Arya Bimastiar · Commis Pastry</span><span>© {new Date().getFullYear()} · ALL RIGHTS RESERVED</span><a href="#top">BACK TO TOP ↑</a></footer>
+
+    <footer className="pf-footer"><div className="pf-wrap">
+      <div className="pf-footer-row"><strong>Arya Bimastiar · Commis Pastry</strong><span>© {new Date().getFullYear()} Arya Bimastiar. All rights reserved.</span></div>
+      <p>Verification Note: Factual experience, location, and skill entries are based on Arya Bimastiar’s exported LinkedIn PDF profile. Any unverified fields (such as formal education history, standalone certificates/awards, phone number, and social handles beyond LinkedIn) are explicitly marked for completion.</p>
+    </div></footer>
   </div>
 }
-
-function dateRange(a,b,current) { const fmt = v => v ? new Date(v+'T00:00:00').toLocaleDateString('en-US',{month:'short',year:'numeric'}) : ''; return [fmt(a),current?'Present':fmt(b)].filter(Boolean).join(' — ') || 'Date not set' }
 
 function Admin(props) {
   const {profile,setProfile,data,active,setActive,editing,setEditing,form,setForm,notice,setNotice,busy,setBusy,loadAdmin,saveItem,deleteItem,startNew,startEdit,saveProfile,uploadImage,signOut} = props

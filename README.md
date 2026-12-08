@@ -40,5 +40,10 @@ values ('PASTE_AUTH_USER_UUID_HERE');
 
 Only users listed in `public.admin_users` can manage portfolio content. Public visitors can only read published entries. Gallery uploads are stored in the public `portfolio-media` bucket; upload/update/delete access is restricted to admins.
 
-## Content
-The admin dashboard supports profile, experience, education, skills, gallery and certifications. No unverified work history, education or awards have been prefilled; add confirmed details through the dashboard.
+## Editing website text (important — one-time setup)
+All text on the public site (hero, about, experience, expertise, gallery, achievements, education, contact, navbar brand and footer) is editable from `/admin`.
+
+1. Open Supabase → SQL Editor and run `supabase/site_content.sql` once (the admin page also shows this SQL with a Copy button).
+2. Open `/admin`, pick a section on the left, edit, then press **Simpan perubahan**.
+
+If nothing has been saved yet, the site shows the default text from `src/content.js` (based on Arya's CV). Photos (hero card and gallery) are uploaded to the public `portfolio-media` bucket.
